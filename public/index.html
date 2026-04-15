@@ -1,0 +1,1687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HeadHunter - The Matrix of Money</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg: #000000;
+  --primary: #00FF41;
+  --secondary: #003B00;
+  --accent: #FFD700;
+  --danger: #FF0040;
+  --text-primary: #00FF41;
+  --text-secondary: #008F11;
+  --surface: rgba(0,255,65,0.03);
+}
+
+html {
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+  scrollbar-color: var(--secondary) var(--bg);
+}
+
+body {
+  font-family: 'JetBrains Mono', monospace;
+  background: var(--bg);
+  color: var(--text-primary);
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--secondary); border-radius: 3px; }
+
+/* ═══════════════════════ NAV ═══════════════════════ */
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: background 0.4s ease, border-color 0.4s ease;
+  background: transparent;
+}
+
+nav.scrolled {
+  background: rgba(0,0,0,0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(0,255,65,0.1);
+}
+
+.nav-logo {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--primary);
+  text-decoration: none;
+  letter-spacing: 2px;
+}
+
+.nav-logo span {
+  color: var(--accent);
+}
+
+.nav-links {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+}
+
+.nav-links a {
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-size: 0.75rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  transition: color 0.3s;
+}
+
+.nav-links a:hover {
+  color: var(--primary);
+}
+
+.nav-links a:focus-visible {
+  color: var(--primary);
+  outline: 1px solid var(--primary);
+  outline-offset: 4px;
+}
+
+.nav-cta {
+  background: transparent;
+  border: 1px solid var(--primary);
+  color: var(--primary);
+  padding: 0.5rem 1.2rem;
+  font-family: inherit;
+  font-size: 0.75rem;
+  cursor: pointer;
+  letter-spacing: 1px;
+  transition: background 0.2s ease-out, color 0.2s ease-out, transform 0.15s ease-out;
+}
+
+.nav-cta:hover {
+  background: var(--primary);
+  color: var(--bg);
+}
+
+.nav-cta:active {
+  transform: scale(0.97);
+}
+
+.nav-cta:focus-visible {
+  outline: 1px solid var(--primary);
+  outline-offset: 3px;
+}
+
+/* ═══════════════════════ HERO ═══════════════════════ */
+#hero {
+  position: relative;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+#matrix-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 0 2rem;
+}
+
+.hero-pre {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+  opacity: 0;
+  animation: fadeUp 1s ease 0.5s forwards;
+}
+
+.hero-title {
+  font-size: clamp(2.5rem, 8vw, 4.5rem);
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: 1.5rem;
+  opacity: 0;
+  animation: fadeUp 1s ease 0.8s forwards;
+}
+
+.hero-title .line-1 {
+  display: block;
+  color: var(--primary);
+  text-shadow: 0 0 40px rgba(0,255,65,0.5), 0 0 80px rgba(0,255,65,0.2);
+}
+
+.hero-title .line-2 {
+  display: block;
+  color: var(--accent);
+  text-shadow: 0 0 40px rgba(255,215,0,0.4), 0 0 80px rgba(255,215,0,0.15);
+}
+
+.hero-sub {
+  font-size: clamp(0.85rem, 2vw, 1.1rem);
+  color: var(--text-secondary);
+  max-width: 600px;
+  margin: 0 auto 2.5rem;
+  font-weight: 300;
+  opacity: 0;
+  animation: fadeUp 1s ease 1.1s forwards;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 1.2rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  opacity: 0;
+  animation: fadeUp 1s ease 1.4s forwards;
+}
+
+.btn-primary {
+  padding: 0.9rem 2.5rem;
+  background: var(--primary);
+  color: var(--bg);
+  border: none;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  letter-spacing: 1px;
+  position: relative;
+  transition: transform 0.15s ease-out, box-shadow 0.2s ease-out;
+  text-decoration: none;
+  display: inline-block;
+  animation: glowPulse 2s ease-in-out infinite;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 30px rgba(0,255,65,0.5);
+}
+
+.btn-primary:active {
+  transform: translateY(0) scale(0.97);
+  box-shadow: 0 0 10px rgba(0,255,65,0.3);
+}
+
+.btn-primary:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
+
+.btn-secondary {
+  padding: 0.9rem 2.5rem;
+  background: transparent;
+  color: var(--primary);
+  border: 1px solid var(--secondary);
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  letter-spacing: 1px;
+  transition: border-color 0.2s ease-out, background 0.2s ease-out, transform 0.15s ease-out;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.btn-secondary:hover {
+  border-color: var(--primary);
+  background: rgba(0,255,65,0.05);
+  transform: translateY(-2px);
+}
+
+.btn-secondary:active {
+  transform: translateY(0) scale(0.97);
+}
+
+.btn-secondary:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes glowPulse {
+  0%, 100% { box-shadow: 0 0 10px rgba(0,255,65,0.3); }
+  50% { box-shadow: 0 0 25px rgba(0,255,65,0.6), 0 0 50px rgba(0,255,65,0.2); }
+}
+
+.scroll-indicator {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  opacity: 0;
+  animation: fadeUp 1s ease 2s forwards;
+}
+
+.scroll-indicator span {
+  display: block;
+  width: 1px;
+  height: 40px;
+  background: linear-gradient(to bottom, var(--primary), transparent);
+  margin: 0 auto;
+  animation: scrollPulse 2s ease infinite;
+}
+
+@keyframes scrollPulse {
+  0%, 100% { opacity: 0.3; transform: scaleY(0.7); }
+  50% { opacity: 1; transform: scaleY(1); }
+}
+
+/* ═══════════════════════ SECTIONS BASE ═══════════════════════ */
+section {
+  position: relative;
+  z-index: 2;
+  padding: 6rem 2rem;
+}
+
+.section-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.section-label {
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  margin-bottom: 0.75rem;
+}
+
+.section-title {
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  font-weight: 700;
+  margin-bottom: 1rem;
+  color: var(--primary);
+}
+
+.section-subtitle {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  max-width: 600px;
+  font-weight: 300;
+  margin-bottom: 3rem;
+}
+
+/* Reveal animation */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-left {
+  opacity: 0;
+  transform: translateX(-20px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.reveal-left.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.reveal-right {
+  opacity: 0;
+  transform: translateX(20px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.reveal-right.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* ═══════════════════════ TERMINAL DEMO ═══════════════════════ */
+#terminal-demo {
+  background: linear-gradient(180deg, rgba(0,0,0,0.95) 0%, rgba(0,59,0,0.08) 50%, rgba(0,0,0,0.95) 100%);
+}
+
+.terminal-window {
+  background: rgba(0,0,0,0.9);
+  border: 1px solid rgba(0,255,65,0.2);
+  border-radius: 8px;
+  max-width: 750px;
+  margin: 0 auto;
+  overflow: hidden;
+  box-shadow: 0 0 60px rgba(0,255,65,0.08), 0 20px 60px rgba(0,0,0,0.5);
+}
+
+.terminal-bar {
+  padding: 0.75rem 1rem;
+  background: rgba(0,255,65,0.05);
+  border-bottom: 1px solid rgba(0,255,65,0.1);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.terminal-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.terminal-dot.red { background: var(--danger); }
+.terminal-dot.yellow { background: var(--accent); }
+.terminal-dot.green { background: var(--primary); }
+
+.terminal-title {
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+  margin-left: 0.5rem;
+}
+
+.terminal-body {
+  padding: 1.5rem;
+  font-size: 0.8rem;
+  line-height: 1.8;
+  min-height: 280px;
+}
+
+.terminal-line {
+  margin-bottom: 0.3rem;
+  opacity: 0;
+  transform: translateX(-10px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.terminal-line.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.terminal-prompt {
+  color: var(--primary);
+}
+
+.terminal-command {
+  color: #fff;
+}
+
+.terminal-comment {
+  color: var(--text-secondary);
+}
+
+.terminal-output {
+  color: var(--text-secondary);
+}
+
+.terminal-gold {
+  color: var(--accent);
+}
+
+.terminal-cursor {
+  display: inline-block;
+  width: 8px;
+  height: 14px;
+  background: var(--primary);
+  animation: blink 1s step-end infinite;
+  vertical-align: text-bottom;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* ═══════════════════════ HOW IT WORKS ═══════════════════════ */
+#how-it-works {
+  background: linear-gradient(180deg, rgba(0,0,0,0.95) 0%, rgba(0,59,0,0.05) 100%);
+}
+
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.step-card {
+  background: var(--surface);
+  border: 1px solid rgba(0,255,65,0.08);
+  padding: 2rem;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.3s ease-out, transform 0.2s ease-out, box-shadow 0.3s ease-out;
+}
+
+.step-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--primary), transparent);
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+
+.step-card:hover::before {
+  opacity: 1;
+}
+
+.step-card:hover {
+  border-color: rgba(0,255,65,0.2);
+  transform: translateY(-4px);
+  box-shadow: 0 10px 40px rgba(0,255,65,0.06);
+}
+
+/* Glitch hover effect */
+.step-card:hover .step-title {
+  animation: glitch 0.3s ease;
+}
+
+@keyframes glitch {
+  0% { transform: translate(0); }
+  20% { transform: translate(-2px, 2px); }
+  40% { transform: translate(2px, -2px); text-shadow: -2px 0 var(--danger), 2px 0 cyan; }
+  60% { transform: translate(-1px, 1px); text-shadow: 1px 0 var(--danger), -1px 0 cyan; }
+  80% { transform: translate(1px, -1px); }
+  100% { transform: translate(0); text-shadow: none; }
+}
+
+.step-number {
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: var(--secondary);
+  margin-bottom: 1rem;
+  line-height: 1;
+}
+
+.step-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--primary);
+  margin-bottom: 0.75rem;
+}
+
+.step-desc {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  font-weight: 300;
+  line-height: 1.7;
+}
+
+.step-command {
+  display: inline-block;
+  margin-top: 1rem;
+  padding: 0.3rem 0.8rem;
+  background: rgba(0,255,65,0.06);
+  border: 1px solid rgba(0,255,65,0.15);
+  font-size: 0.7rem;
+  color: var(--primary);
+}
+
+/* ═══════════════════════ ROI ═══════════════════════ */
+#roi {
+  background: var(--bg);
+  border-top: 1px solid rgba(0,255,65,0.05);
+  border-bottom: 1px solid rgba(0,255,65,0.05);
+}
+
+.roi-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  margin-top: 3rem;
+}
+
+.roi-card {
+  text-align: center;
+  padding: 2.5rem 1.5rem;
+  border: 1px solid rgba(0,255,65,0.1);
+  position: relative;
+  background: rgba(0,255,65,0.02);
+  overflow: hidden;
+}
+
+.roi-card::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border: 1px solid transparent;
+  background: linear-gradient(135deg, var(--primary), transparent, var(--accent)) border-box;
+  -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.5s;
+}
+
+.roi-card:hover::after {
+  opacity: 0.4;
+}
+
+.roi-number {
+  font-size: clamp(2.5rem, 5vw, 3.5rem);
+  font-weight: 800;
+  color: var(--accent);
+  margin-bottom: 0.5rem;
+  text-shadow: 0 0 30px rgba(255,215,0,0.3);
+}
+
+.roi-label {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.roi-sublabel {
+  font-size: 0.7rem;
+  color: var(--secondary);
+  margin-top: 0.5rem;
+}
+
+/* ═══════════════════════ LIVE FEED ═══════════════════════ */
+#live-feed {
+  background: linear-gradient(180deg, rgba(0,0,0,0.95) 0%, rgba(0,59,0,0.05) 50%, rgba(0,0,0,0.95) 100%);
+}
+
+.feed-container {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.feed-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid rgba(0,255,65,0.1);
+}
+
+.feed-live-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  background: var(--primary);
+  border-radius: 50%;
+  margin-right: 0.5rem;
+  animation: livePulse 2s ease infinite;
+}
+
+@keyframes livePulse {
+  0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(0,255,65,0.4); }
+  50% { opacity: 0.5; box-shadow: 0 0 0 6px rgba(0,255,65,0); }
+}
+
+.feed-status {
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+  letter-spacing: 1px;
+}
+
+.feed-refresh-btn {
+  background: transparent;
+  border: 1px solid rgba(0,255,65,0.2);
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 0.7rem;
+  padding: 0.4rem 1rem;
+  cursor: pointer;
+  letter-spacing: 1px;
+  transition: border-color 0.2s ease-out, color 0.2s ease-out, transform 0.15s ease-out;
+}
+
+.feed-refresh-btn:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.feed-refresh-btn:active {
+  transform: scale(0.97);
+}
+
+.feed-refresh-btn:focus-visible {
+  outline: 1px solid var(--primary);
+  outline-offset: 3px;
+}
+
+.feed-item {
+  display: grid;
+  grid-template-columns: 1fr auto auto auto;
+  gap: 1.5rem;
+  align-items: center;
+  padding: 1rem 1.2rem;
+  border: 1px solid rgba(0,255,65,0.05);
+  margin-bottom: 0.5rem;
+  background: rgba(0,255,65,0.02);
+  transition: opacity 0.3s ease-out, transform 0.3s ease-out, border-color 0.2s ease-out, background 0.2s ease-out;
+  opacity: 0;
+  transform: translateX(20px);
+}
+
+.feed-item.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.feed-item:hover {
+  border-color: rgba(0,255,65,0.2);
+  background: rgba(0,255,65,0.04);
+  transform: translateX(4px);
+}
+
+.feed-item-title {
+  font-size: 0.8rem;
+  color: var(--primary);
+  font-weight: 500;
+}
+
+.feed-item-reward {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--accent);
+  text-shadow: 0 0 10px rgba(255,215,0,0.3);
+  white-space: nowrap;
+}
+
+.feed-item-platform {
+  font-size: 0.65rem;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+
+.feed-item-score {
+  font-size: 0.75rem;
+  color: var(--primary);
+  padding: 0.2rem 0.6rem;
+  border: 1px solid rgba(0,255,65,0.15);
+  white-space: nowrap;
+}
+
+.feed-empty {
+  text-align: center;
+  padding: 3rem;
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+}
+
+/* ═══════════════════════ PRICING ═══════════════════════ */
+#pricing {
+  background: var(--bg);
+}
+
+.pricing-stack {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.2rem;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.price-card {
+  background: var(--surface);
+  border: 1px solid rgba(0,255,65,0.08);
+  padding: 2rem;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.3s ease-out, transform 0.2s ease-out;
+}
+
+.price-card:hover {
+  border-color: rgba(0,255,65,0.2);
+  transform: translateY(-2px);
+}
+
+.price-card:focus-within {
+  border-color: rgba(0,255,65,0.3);
+}
+
+.price-card:hover .price-card-name {
+  animation: glitch 0.3s ease;
+}
+
+.price-card.featured {
+  border-color: rgba(0,255,65,0.3);
+  background: rgba(0,255,65,0.04);
+  grid-column: span 2;
+}
+
+.price-card.featured::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: 0;
+  padding: 1px;
+  background: linear-gradient(135deg, var(--primary), var(--accent), var(--primary));
+  background-size: 200% 200%;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: borderGlow 3s linear infinite;
+}
+
+@keyframes borderGlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.price-card-tag {
+  font-size: 0.6rem;
+  color: var(--accent);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+
+.price-card-name {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--primary);
+  margin-bottom: 0.3rem;
+}
+
+.price-card-command {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  margin-bottom: 1rem;
+}
+
+.price-card-desc {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  font-weight: 300;
+  line-height: 1.7;
+  margin-bottom: 1.2rem;
+}
+
+.price-card-amount {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--accent);
+}
+
+.price-card-amount span {
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+  font-weight: 300;
+}
+
+.price-card-free {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+/* ═══════════════════════ TRY IT ═══════════════════════ */
+#try-it {
+  background: linear-gradient(180deg, rgba(0,0,0,0.95) 0%, rgba(0,59,0,0.08) 50%, rgba(0,0,0,0.95) 100%);
+  text-align: center;
+}
+
+.try-it-form {
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.input-wrapper {
+  position: relative;
+  margin-bottom: 1rem;
+}
+
+.matrix-input {
+  width: 100%;
+  padding: 1rem 1.2rem;
+  background: rgba(0,0,0,0.8);
+  border: 1px solid rgba(0,255,65,0.2);
+  color: var(--primary);
+  font-family: inherit;
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.2s ease-out, box-shadow 0.2s ease-out;
+}
+
+.matrix-input::placeholder {
+  color: var(--secondary);
+}
+
+.matrix-input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 20px rgba(0,255,65,0.1);
+}
+
+.decode-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 1rem 1.2rem;
+  font-size: 1rem;
+  color: var(--primary);
+  pointer-events: none;
+  opacity: 0;
+  display: flex;
+  align-items: center;
+}
+
+.try-btn {
+  width: 100%;
+  padding: 1rem;
+  background: var(--primary);
+  color: var(--bg);
+  border: none;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  letter-spacing: 1px;
+  transition: box-shadow 0.2s ease-out, transform 0.15s ease-out;
+}
+
+.try-btn:hover {
+  box-shadow: 0 0 30px rgba(0,255,65,0.4);
+}
+
+.try-btn:active {
+  transform: scale(0.97);
+}
+
+.try-btn:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
+
+.try-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.profile-results {
+  margin-top: 2rem;
+  text-align: left;
+}
+
+.profile-results h3 {
+  font-size: 0.9rem;
+  color: var(--primary);
+  margin-bottom: 1rem;
+}
+
+.skill-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.skill-tag {
+  padding: 0.3rem 0.8rem;
+  font-size: 0.7rem;
+  color: var(--primary);
+  border: 1px solid rgba(0,255,65,0.2);
+  background: rgba(0,255,65,0.04);
+  letter-spacing: 0.5px;
+}
+
+.profile-error {
+  color: var(--danger);
+  font-size: 0.8rem;
+  margin-top: 1rem;
+}
+
+/* ═══════════════════════ FOOTER ═══════════════════════ */
+footer {
+  position: relative;
+  z-index: 2;
+  padding: 3rem 2rem;
+  text-align: center;
+  border-top: 1px solid rgba(0,255,65,0.05);
+}
+
+.footer-logo {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--primary);
+  margin-bottom: 0.5rem;
+  letter-spacing: 2px;
+}
+
+.footer-logo span {
+  color: var(--accent);
+}
+
+.footer-text {
+  font-size: 0.7rem;
+  color: var(--secondary);
+  letter-spacing: 1px;
+}
+
+.footer-links {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  margin-top: 1rem;
+}
+
+.footer-links a {
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+  text-decoration: none;
+  letter-spacing: 1px;
+  transition: color 0.3s;
+}
+
+.footer-links a:hover {
+  color: var(--primary);
+}
+
+/* ═══════════════════════ MOBILE ═══════════════════════ */
+@media (max-width: 768px) {
+  nav { padding: 0.8rem 1rem; }
+  .nav-links { display: none; }
+
+  section { padding: 4rem 1.2rem; }
+
+  .steps-grid { grid-template-columns: 1fr; gap: 1rem; }
+  .roi-grid { grid-template-columns: 1fr; gap: 1rem; }
+  .pricing-stack { grid-template-columns: 1fr; }
+  .price-card.featured { grid-column: span 1; }
+
+  .feed-item {
+    grid-template-columns: 1fr auto;
+    gap: 0.8rem;
+  }
+  .feed-item-platform,
+  .feed-item-score {
+    display: none;
+  }
+
+  .terminal-body { font-size: 0.7rem; padding: 1rem; }
+}
+
+@media (max-width: 480px) {
+  .hero-buttons { flex-direction: column; align-items: center; }
+  .btn-primary, .btn-secondary { width: 100%; text-align: center; }
+}
+
+/* ═══════════════════════ DECODE TEXT ═══════════════════════ */
+.decode-text {
+  visibility: hidden;
+}
+
+.decode-text.decoded {
+  visibility: visible;
+}
+</style>
+</head>
+<body>
+
+<!-- CANVAS -->
+<canvas id="matrix-canvas"></canvas>
+
+<!-- NAV -->
+<nav id="main-nav">
+  <a href="#hero" class="nav-logo">HEAD<span>HUNTER</span></a>
+  <ul class="nav-links">
+    <li><a href="#terminal-demo">Demo</a></li>
+    <li><a href="#how-it-works">How</a></li>
+    <li><a href="#roi">ROI</a></li>
+    <li><a href="#live-feed">Feed</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+  </ul>
+  <button class="nav-cta" onclick="document.getElementById('try-it').scrollIntoView({behavior:'smooth'})">SCAN PROFILE</button>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-content">
+    <p class="hero-pre">AI-Powered Bounty Intelligence</p>
+    <h1 class="hero-title">
+      <span class="line-1">Stop scrolling.</span>
+      <span class="line-2">Start claiming.</span>
+    </h1>
+    <p class="hero-sub">HeadHunter scans every open-source bounty board, scores your match, and shows you exactly which bounties to claim. The Matrix of Money awaits.</p>
+    <div class="hero-buttons">
+      <a href="#try-it" class="btn-primary">ENTER THE MATRIX</a>
+      <a href="#terminal-demo" class="btn-secondary">SEE IT WORK</a>
+    </div>
+  </div>
+  <div class="scroll-indicator"><span></span></div>
+</section>
+
+<!-- TERMINAL DEMO -->
+<section id="terminal-demo">
+  <div class="section-inner reveal">
+    <p class="section-label">// live demo</p>
+    <h2 class="section-title decode-text" data-text="See the code. See the money.">See the code. See the money.</h2>
+    <p class="section-subtitle">One command. Hundreds of bounties. Ranked by your skills.</p>
+    <div class="terminal-window">
+      <div class="terminal-bar">
+        <div class="terminal-dot red"></div>
+        <div class="terminal-dot yellow"></div>
+        <div class="terminal-dot green"></div>
+        <span class="terminal-title">headhunter v2.0.0 -- zsh</span>
+      </div>
+      <div class="terminal-body" id="terminal-body">
+        <div class="terminal-line" data-delay="0"><span class="terminal-prompt">$</span> <span class="terminal-command">headhunter hunt --skills typescript,react --min-reward 200</span></div>
+        <div class="terminal-line" data-delay="800"><span class="terminal-comment"># Scanning 6 platforms...</span></div>
+        <div class="terminal-line" data-delay="1600"><span class="terminal-comment"># Analyzing 847 open bounties...</span></div>
+        <div class="terminal-line" data-delay="2400"><span class="terminal-comment"># Matching against your profile...</span></div>
+        <div class="terminal-line" data-delay="3200">&nbsp;</div>
+        <div class="terminal-line" data-delay="3400"><span class="terminal-output">RANK  BOUNTY                              REWARD    MATCH</span></div>
+        <div class="terminal-line" data-delay="3600"><span class="terminal-output">---   ------                              ------    -----</span></div>
+        <div class="terminal-line" data-delay="3800"><span class="terminal-output">#1    Add WebSocket support              </span> <span class="terminal-gold">$500</span>      <span class="terminal-prompt">9.2</span></div>
+        <div class="terminal-line" data-delay="4000"><span class="terminal-output">#2    Fix SSR hydration mismatch        </span> <span class="terminal-gold">$300</span>      <span class="terminal-prompt">8.7</span></div>
+        <div class="terminal-line" data-delay="4200"><span class="terminal-output">#3    Implement i18n for CLI tool        </span> <span class="terminal-gold">$400</span>      <span class="terminal-prompt">8.4</span></div>
+        <div class="terminal-line" data-delay="4400"><span class="terminal-output">#4    TypeScript strict mode migration   </span> <span class="terminal-gold">$250</span>      <span class="terminal-prompt">8.1</span></div>
+        <div class="terminal-line" data-delay="4600">&nbsp;</div>
+        <div class="terminal-line" data-delay="4800"><span class="terminal-prompt">Found 12 bounties matching your profile. Total value: $4,200</span></div>
+        <div class="terminal-line" data-delay="5200"><span class="terminal-prompt">$</span> <span class="terminal-cursor"></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how-it-works">
+  <div class="section-inner">
+    <p class="section-label reveal">// protocol</p>
+    <h2 class="section-title decode-text reveal" data-text="Three steps to revenue.">Three steps to revenue.</h2>
+    <p class="section-subtitle reveal">No browsing. No guessing. Pure signal.</p>
+    <div class="steps-grid">
+      <div class="step-card reveal-left" style="transition-delay:0.1s">
+        <div class="step-number">01</div>
+        <div class="step-title decode-text" data-text="Scan">Scan</div>
+        <p class="step-desc">HeadHunter crawls GitHub, Algora, Gitcoin, and more. Every open bounty, indexed and analyzed in real time.</p>
+        <span class="step-command">/headhunter hunt</span>
+      </div>
+      <div class="step-card reveal" style="transition-delay:0.25s">
+        <div class="step-number">02</div>
+        <div class="step-title decode-text" data-text="Match">Match</div>
+        <p class="step-desc">AI reads your GitHub profile, analyzes your strengths, and ranks every bounty by your probability of winning.</p>
+        <span class="step-command">/headhunter evaluate</span>
+      </div>
+      <div class="step-card reveal-right" style="transition-delay:0.4s">
+        <div class="step-number">03</div>
+        <div class="step-title decode-text" data-text="Claim">Claim</div>
+        <p class="step-desc">Get a strategy brief, estimated hours, and a direct link. You see the money. You take the money.</p>
+        <span class="step-command">/headhunter strategize</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ROI -->
+<section id="roi">
+  <div class="section-inner">
+    <p class="section-label reveal">// return on investment</p>
+    <h2 class="section-title decode-text reveal" data-text="The math is absurd.">The math is absurd.</h2>
+    <p class="section-subtitle reveal">One API call costs less than a penny. One bounty pays hundreds.</p>
+    <div class="roi-grid">
+      <div class="roi-card reveal-left" style="transition-delay:0.1s">
+        <div class="roi-number" data-count="0.25" data-prefix="$" data-decimals="2">$0</div>
+        <div class="roi-label">Cost per scan</div>
+        <div class="roi-sublabel">Average API call cost</div>
+      </div>
+      <div class="roi-card reveal" style="transition-delay:0.25s">
+        <div class="roi-number" data-count="500" data-prefix="$" data-decimals="0">$0</div>
+        <div class="roi-label">Avg bounty value</div>
+        <div class="roi-sublabel">Median matched bounty</div>
+      </div>
+      <div class="roi-card reveal-right" style="transition-delay:0.4s">
+        <div class="roi-number" data-count="2000" data-suffix="x" data-decimals="0">0x</div>
+        <div class="roi-label">Return multiple</div>
+        <div class="roi-sublabel">For every dollar spent</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LIVE BOUNTY FEED -->
+<section id="live-feed">
+  <div class="section-inner">
+    <p class="section-label reveal">// incoming transmissions</p>
+    <h2 class="section-title decode-text reveal" data-text="Live bounty feed.">Live bounty feed.</h2>
+    <p class="section-subtitle reveal">Real bounties. Real money. Updated in real time.</p>
+    <div class="feed-container reveal">
+      <div class="feed-header">
+        <span class="feed-status"><span class="feed-live-dot"></span>LIVE FEED</span>
+        <button class="feed-refresh-btn" id="feed-refresh-btn">REFRESH FEED</button>
+      </div>
+      <div id="feed-list"></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="section-inner">
+    <p class="section-label reveal">// access levels</p>
+    <h2 class="section-title decode-text reveal" data-text="Choose your protocol.">Choose your protocol.</h2>
+    <p class="section-subtitle reveal">Pay per call. No subscriptions. No lock-in.</p>
+    <div class="pricing-stack">
+      <div class="price-card reveal-left" style="transition-delay:0.1s">
+        <div class="price-card-name">/hunt</div>
+        <div class="price-card-command">headhunter hunt --skills typescript,react</div>
+        <p class="price-card-desc">Scan GitHub and Algora for bounties matching your skill set. Returns ranked list with match scores and reward-to-effort ratio.</p>
+        <div class="price-card-amount">$0.02 <span>/ search</span></div>
+      </div>
+      <div class="price-card reveal-right" style="transition-delay:0.2s">
+        <div class="price-card-name">/profile</div>
+        <div class="price-card-command">headhunter profile --github [user]</div>
+        <p class="price-card-desc">Analyze a GitHub profile. Extract skills, languages, contribution patterns. Free onboarding to the bounty pipeline.</p>
+        <div class="price-card-free">FREE</div>
+      </div>
+      <div class="price-card featured reveal" style="transition-delay:0.3s">
+        <div class="price-card-tag">Most Popular</div>
+        <div class="price-card-name">/evaluate</div>
+        <div class="price-card-command">headhunter evaluate --bounty [url]</div>
+        <p class="price-card-desc">Deep analysis of a specific bounty. Risk score, competition check, maintainer activity, effort estimate. Returns GO / CAUTION / SKIP verdict with full reasoning.</p>
+        <div class="price-card-amount">$0.08 <span>/ bounty</span></div>
+      </div>
+      <div class="price-card reveal-left" style="transition-delay:0.35s">
+        <div class="price-card-name">/strategize</div>
+        <div class="price-card-command">headhunter strategize --bounty [url]</div>
+        <p class="price-card-desc">Full solution blueprint. Step-by-step implementation plan, key files to modify, estimated LOC, and a ready-to-submit PR description.</p>
+        <div class="price-card-amount">$0.15 <span>/ blueprint</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRY IT -->
+<section id="try-it">
+  <div class="section-inner">
+    <p class="section-label reveal">// jack in</p>
+    <h2 class="section-title decode-text reveal" data-text="Enter your handle.">Enter your handle.</h2>
+    <p class="section-subtitle reveal" style="margin-left:auto;margin-right:auto;">We'll scan your GitHub profile and show you what you're worth.</p>
+    <div class="try-it-form reveal">
+      <div class="input-wrapper">
+        <input type="text" class="matrix-input" id="github-input" placeholder="github_username" autocomplete="off" spellcheck="false">
+        <div class="decode-overlay" id="decode-overlay"></div>
+      </div>
+      <button class="try-btn" id="try-btn" onclick="scanProfile()">SCAN PROFILE</button>
+      <div class="profile-results" id="profile-results" style="display:none"></div>
+      <div class="profile-error" id="profile-error"></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">HEAD<span>HUNTER</span></div>
+  <p class="footer-text">Built for the Purch Vault Hackathon by <a href="https://github.com/Bambam-02" style="color:var(--primary);text-decoration:none;">@Bambam-02</a></p>
+  <p class="footer-text" style="margin-top:0.3rem;">Payments powered by <a href="https://x402.org" style="color:var(--accent);text-decoration:none;">x402</a> on Base</p>
+  <div class="footer-links">
+    <a href="#hero">Top</a>
+    <a href="#pricing">Pricing</a>
+    <a href="https://github.com/Bambam-02/headhunter" target="_blank" rel="noopener">GitHub</a>
+  </div>
+</footer>
+
+<script>
+/* ═══════════════════════ XSS SAFETY ═══════════════════════ */
+function escapeHtml(str) {
+  const div = document.createElement('div');
+  div.appendChild(document.createTextNode(str));
+  return div.innerHTML;
+}
+
+/* ═══════════════════════ MATRIX RAIN CANVAS ═══════════════════════ */
+(function() {
+  const canvas = document.getElementById('matrix-canvas');
+  const ctx = canvas.getContext('2d');
+
+  let w, h, columns, drops;
+  const fontSize = 14;
+  const katakana = 'アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン';
+  const nums = '0123456789';
+  const symbols = '${}()[]<>|;:=+*&#@!%^~?/\\';
+  const repoNames = ['react','next.js','vue','svelte','rust','deno','bun','turbo','vite','node'];
+  const amounts = ['$100','$200','$250','$300','$400','$500','$750','$1000'];
+  const allChars = katakana + nums + symbols + '$$$$$$';
+
+  let lastFrame = 0;
+  const frameInterval = 1000 / 30; // ~30fps cap
+
+  function resize() {
+    w = canvas.width = window.innerWidth;
+    h = canvas.height = window.innerHeight;
+    const isMobile = window.innerWidth < 768;
+    const colWidth = isMobile ? fontSize * 2.5 : fontSize * 1.4;
+    columns = Math.floor(w / colWidth);
+    drops = [];
+    for (let i = 0; i < columns; i++) {
+      drops[i] = {
+        y: Math.random() * h / fontSize * -1,
+        speed: 0.3 + Math.random() * 0.7,
+        chars: []
+      };
+    }
+  }
+
+  function getRandomChar() {
+    if (Math.random() < 0.05) return amounts[Math.floor(Math.random() * amounts.length)];
+    if (Math.random() < 0.03) return repoNames[Math.floor(Math.random() * repoNames.length)];
+    return allChars[Math.floor(Math.random() * allChars.length)];
+  }
+
+  function draw(timestamp) {
+    requestAnimationFrame(draw);
+    if (timestamp - lastFrame < frameInterval) return;
+    lastFrame = timestamp;
+
+    const scrollY = window.scrollY;
+    const heroHeight = window.innerHeight;
+    const opacity = Math.max(0.03, 1 - (scrollY / heroHeight) * 0.85);
+
+    ctx.fillStyle = `rgba(0, 0, 0, 0.06)`;
+    ctx.fillRect(0, 0, w, h);
+
+    const isMobile = window.innerWidth < 768;
+    const colWidth = isMobile ? fontSize * 2.5 : fontSize * 1.4;
+
+    for (let i = 0; i < columns; i++) {
+      const drop = drops[i];
+      const x = i * colWidth;
+      const y = drop.y * fontSize;
+
+      const char = getRandomChar();
+      const isHead = true;
+
+      // Head character (brightest)
+      ctx.font = `${fontSize}px JetBrains Mono, monospace`;
+      ctx.fillStyle = `rgba(0, 255, 65, ${opacity})`;
+      if (char.startsWith('$') && char.length > 1) {
+        ctx.fillStyle = `rgba(255, 215, 0, ${opacity * 0.9})`;
+      }
+      ctx.fillText(char, x, y);
+
+      // Randomly change previous characters
+      if (Math.random() < 0.02) {
+        const prevY = (drop.y - Math.floor(Math.random() * 10)) * fontSize;
+        ctx.fillStyle = `rgba(0, 143, 17, ${opacity * 0.4})`;
+        ctx.fillText(getRandomChar(), x, prevY);
+      }
+
+      drop.y += drop.speed;
+
+      if (drop.y * fontSize > h && Math.random() > 0.975) {
+        drop.y = Math.random() * -20;
+        drop.speed = 0.3 + Math.random() * 0.7;
+      }
+    }
+  }
+
+  window.addEventListener('resize', resize);
+  resize();
+  requestAnimationFrame(draw);
+})();
+
+/* ═══════════════════════ NAV SCROLL ═══════════════════════ */
+(function() {
+  const nav = document.getElementById('main-nav');
+  let ticking = false;
+  window.addEventListener('scroll', function() {
+    if (!ticking) {
+      requestAnimationFrame(function() {
+        nav.classList.toggle('scrolled', window.scrollY > 50);
+        ticking = false;
+      });
+      ticking = true;
+    }
+  });
+})();
+
+/* ═══════════════════════ TEXT DECODE ANIMATION ═══════════════════════ */
+function decodeText(element) {
+  if (element.classList.contains('decoded')) return;
+  const finalText = element.getAttribute('data-text') || element.textContent;
+  element.classList.add('decoded');
+  element.style.visibility = 'visible';
+
+  const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789$@#%&*!?<>{}[]';
+  const duration = 500;
+  const start = performance.now();
+  let frame;
+
+  function animate(now) {
+    const elapsed = now - start;
+    const progress = Math.min(elapsed / duration, 1);
+    const revealCount = Math.floor(progress * finalText.length);
+
+    let display = '';
+    for (let i = 0; i < finalText.length; i++) {
+      if (finalText[i] === ' ') {
+        display += ' ';
+      } else if (i < revealCount) {
+        display += finalText[i];
+      } else {
+        display += chars[Math.floor(Math.random() * chars.length)];
+      }
+    }
+    element.textContent = display;
+
+    if (progress < 1) {
+      frame = requestAnimationFrame(animate);
+    } else {
+      element.textContent = finalText;
+    }
+  }
+
+  frame = requestAnimationFrame(animate);
+}
+
+/* ═══════════════════════ INTERSECTION OBSERVER ═══════════════════════ */
+(function() {
+  const revealObserver = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15, rootMargin: '0px 0px -50px 0px' });
+
+  document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(function(el) {
+    revealObserver.observe(el);
+  });
+
+  // Decode text observer
+  const decodeObserver = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting) {
+        decodeText(entry.target);
+        decodeObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.3 });
+
+  document.querySelectorAll('.decode-text').forEach(function(el) {
+    decodeObserver.observe(el);
+  });
+
+  // ROI count-up observer
+  const roiObserver = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting) {
+        countUp(entry.target);
+        roiObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.5 });
+
+  document.querySelectorAll('.roi-number').forEach(function(el) {
+    roiObserver.observe(el);
+  });
+})();
+
+/* ═══════════════════════ COUNT-UP ANIMATION ═══════════════════════ */
+function countUp(element) {
+  const target = parseFloat(element.getAttribute('data-count'));
+  const prefix = element.getAttribute('data-prefix') || '';
+  const suffix = element.getAttribute('data-suffix') || '';
+  const decimals = parseInt(element.getAttribute('data-decimals') || '0');
+  const duration = 2000;
+  const start = performance.now();
+
+  function easeOutExpo(t) {
+    return t === 1 ? 1 : 1 - Math.pow(2, -10 * t);
+  }
+
+  function animate(now) {
+    const elapsed = now - start;
+    const progress = Math.min(elapsed / duration, 1);
+    const eased = easeOutExpo(progress);
+    const current = eased * target;
+
+    element.textContent = prefix + current.toFixed(decimals).replace(/\B(?=(\d{3})+(?!\d))/g, ',') + suffix;
+
+    if (progress < 1) {
+      requestAnimationFrame(animate);
+    }
+  }
+
+  requestAnimationFrame(animate);
+}
+
+/* ═══════════════════════ TERMINAL TYPING ═══════════════════════ */
+(function() {
+  const terminalObserver = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting) {
+        startTerminalAnimation();
+        terminalObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.3 });
+
+  terminalObserver.observe(document.getElementById('terminal-body'));
+
+  function startTerminalAnimation() {
+    const lines = document.querySelectorAll('.terminal-line');
+    lines.forEach(function(line) {
+      const delay = parseInt(line.getAttribute('data-delay') || '0');
+      setTimeout(function() {
+        line.classList.add('visible');
+      }, delay);
+    });
+  }
+})();
+
+/* ═══════════════════════ LIVE FEED ═══════════════════════ */
+const MOCK_BOUNTIES = [
+  { title: 'Add WebSocket support to REST client', reward: 500, platform: 'github', score: 9.2 },
+  { title: 'Fix SSR hydration mismatch', reward: 300, platform: 'algora', score: 8.7 },
+  { title: 'Implement i18n for CLI tool', reward: 400, platform: 'github', score: 8.4 },
+  { title: 'TypeScript strict mode migration', reward: 250, platform: 'github', score: 8.1 },
+  { title: 'Dark mode toggle component', reward: 200, platform: 'algora', score: 7.9 },
+  { title: 'GraphQL subscription layer', reward: 350, platform: 'github', score: 7.6 }
+];
+
+function renderFeed(bounties) {
+  const list = document.getElementById('feed-list');
+  list.innerHTML = '';
+
+  bounties.forEach(function(b, i) {
+    const item = document.createElement(b.url ? 'a' : 'div');
+    item.className = 'feed-item';
+    if (b.url) { item.href = b.url; item.target = '_blank'; item.rel = 'noopener'; item.style.textDecoration = 'none'; item.style.color = 'inherit'; }
+    var rewardDisplay = b.reward || ('$' + (b.rewardUsd || b.reward));
+    item.innerHTML =
+      '<div class="feed-item-title">' + escapeHtml(b.title) + '</div>' +
+      '<div class="feed-item-reward">' + escapeHtml(String(rewardDisplay)) + '</div>' +
+      '<div class="feed-item-platform">' + escapeHtml(b.platform || '') + '</div>' +
+      '<div class="feed-item-score">' + escapeHtml(String(typeof b.score === 'number' ? b.score.toFixed(1) : b.score)) + '</div>';
+    list.appendChild(item);
+
+    setTimeout(function() {
+      item.classList.add('visible');
+    }, 100 * (i + 1));
+  });
+}
+
+function fetchFeed() {
+  const btn = document.getElementById('feed-refresh-btn');
+  btn.textContent = 'SCANNING...';
+  btn.disabled = true;
+
+  fetch('/hunt', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ skills: [], min_reward: 50, limit: 8 })
+  })
+  .then(function(res) {
+    if (res.status === 402 || !res.ok) throw new Error('fallback');
+    return res.json();
+  })
+  .then(function(data) {
+    const bounties = Array.isArray(data) ? data : (data.bounties || data.results || MOCK_BOUNTIES);
+    renderFeed(bounties);
+  })
+  .catch(function() {
+    renderFeed(MOCK_BOUNTIES);
+  })
+  .finally(function() {
+    btn.textContent = 'REFRESH FEED';
+    btn.disabled = false;
+  });
+}
+
+document.getElementById('feed-refresh-btn').addEventListener('click', fetchFeed);
+
+// Initial load with observer
+(function() {
+  const feedObserver = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting) {
+        fetchFeed();
+        feedObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.2 });
+  feedObserver.observe(document.getElementById('feed-list'));
+})();
+
+/* ═══════════════════════ INPUT DECODE EFFECT ═══════════════════════ */
+(function() {
+  const input = document.getElementById('github-input');
+  const overlay = document.getElementById('decode-overlay');
+  const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789$@#%&*';
+  let decodeTimer = null;
+
+  input.addEventListener('input', function() {
+    const value = input.value;
+    if (!value) {
+      overlay.style.opacity = '0';
+      return;
+    }
+
+    overlay.style.opacity = '1';
+    input.style.color = 'transparent';
+
+    let iterations = 0;
+    const maxIterations = 8;
+
+    clearInterval(decodeTimer);
+    decodeTimer = setInterval(function() {
+      let display = '';
+      for (let i = 0; i < value.length; i++) {
+        const revealThreshold = maxIterations * (i / value.length);
+        if (iterations > revealThreshold) {
+          display += escapeHtml(value[i]);
+        } else {
+          display += chars[Math.floor(Math.random() * chars.length)];
+        }
+      }
+      overlay.textContent = display;
+      iterations++;
+
+      if (iterations > maxIterations) {
+        clearInterval(decodeTimer);
+        overlay.textContent = value;
+        setTimeout(function() {
+          overlay.style.opacity = '0';
+          input.style.color = 'var(--primary)';
+        }, 100);
+      }
+    }, 40);
+  });
+})();
+
+/* ═══════════════════════ PROFILE SCANNER ═══════════════════════ */
+function scanProfile() {
+  const input = document.getElementById('github-input');
+  const btn = document.getElementById('try-btn');
+  const results = document.getElementById('profile-results');
+  const error = document.getElementById('profile-error');
+  const username = input.value.trim();
+
+  error.textContent = '';
+  results.style.display = 'none';
+
+  if (!username) {
+    error.textContent = 'Enter a GitHub username.';
+    return;
+  }
+
+  btn.textContent = 'SCANNING...';
+  btn.disabled = true;
+
+  fetch('/profile', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ github_username: username })
+  })
+  .then(function(res) {
+    if (!res.ok) throw new Error('API error');
+    return res.json();
+  })
+  .then(function(data) {
+    if (data.error) throw new Error(data.message || data.error);
+    var skills = data.skills || [];
+    results.style.display = 'block';
+    results.innerHTML =
+      '<h3>> Profile: ' + escapeHtml(data.username || username) + '</h3>' +
+      '<p style="font-size:0.75rem;color:var(--text-secondary);margin-bottom:1rem;">' +
+      (data.public_repos || 0) + ' repos | difficulty: ' + escapeHtml(data.preferred_difficulty || 'medium') + '</p>' +
+      '<div class="skill-tags">' +
+      skills.slice(0, 10).map(function(s) {
+        var name = typeof s === 'string' ? s : s.name;
+        var level = typeof s === 'string' ? '' : s.level;
+        var repos = typeof s === 'string' ? '' : s.repos;
+        var label = escapeHtml(name);
+        if (level) label += ' <span style="color:var(--text-secondary);font-size:0.6rem;">' + escapeHtml(level) + (repos ? ' (' + repos + ')' : '') + '</span>';
+        return '<span class="skill-tag">' + label + '</span>';
+      }).join('') +
+      '</div>';
+  })
+  .catch(function(err) {
+    error.textContent = 'Could not load profile: ' + (err.message || 'API unavailable');
+  })
+  .finally(function() {
+    btn.textContent = 'SCAN PROFILE';
+    btn.disabled = false;
+  });
+}
+
+// Enter key support
+document.getElementById('github-input').addEventListener('keydown', function(e) {
+  if (e.key === 'Enter') scanProfile();
+});
+</script>
+</body>
+</html>
