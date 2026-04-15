@@ -549,6 +549,72 @@ section {
   color: var(--primary);
 }
 
+/* ═══════════════════════ GETTING STARTED ═══════════════════════ */
+#getting-started {
+  background: var(--bg);
+  border-top: 1px solid rgba(0,255,65,0.05);
+}
+
+.guide-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin-top: 2rem;
+  max-width: 720px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.guide-step {
+  display: flex;
+  gap: 1.5rem;
+  align-items: flex-start;
+  background: var(--surface);
+  border: 1px solid rgba(0,255,65,0.08);
+  padding: 1.5rem;
+  position: relative;
+  transition: border-color 0.3s ease-out, transform 0.2s ease-out;
+}
+
+.guide-step:hover {
+  border-color: rgba(0,255,65,0.2);
+  transform: translateX(4px);
+}
+
+.guide-step-num {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: var(--secondary);
+  line-height: 1;
+  min-width: 2.5rem;
+  padding-top: 0.2rem;
+}
+
+.guide-step-content h3 {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--primary);
+  margin-bottom: 0.4rem;
+}
+
+.guide-step-content p {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  font-weight: 300;
+  line-height: 1.7;
+}
+
+.guide-step-content code {
+  display: inline-block;
+  margin-top: 0.5rem;
+  padding: 0.25rem 0.6rem;
+  background: rgba(0,255,65,0.06);
+  border: 1px solid rgba(0,255,65,0.15);
+  font-size: 0.7rem;
+  color: var(--primary);
+  font-family: 'JetBrains Mono', monospace;
+}
+
 /* ═══════════════════════ ROI ═══════════════════════ */
 #roi {
   background: var(--bg);
@@ -1016,6 +1082,7 @@ footer {
   section { padding: 4rem 1.2rem; }
 
   .steps-grid { grid-template-columns: 1fr; gap: 1rem; }
+  .guide-step { padding: 1.2rem; gap: 1rem; }
   .roi-grid { grid-template-columns: 1fr; gap: 1rem; }
   .pricing-stack { grid-template-columns: 1fr; }
   .price-card.featured { grid-column: span 1; }
@@ -1058,6 +1125,7 @@ footer {
   <ul class="nav-links">
     <li><a href="#terminal-demo">Demo</a></li>
     <li><a href="#how-it-works">How</a></li>
+    <li><a href="#getting-started">Guide</a></li>
     <li><a href="#roi">ROI</a></li>
     <li><a href="#live-feed">Feed</a></li>
     <li><a href="#pricing">Pricing</a></li>
@@ -1139,6 +1207,57 @@ footer {
         <div class="step-title decode-text" data-text="Claim">Claim</div>
         <p class="step-desc">Get a strategy brief, estimated hours, and a direct link. You see the money. You take the money.</p>
         <span class="step-command">/headhunter strategize</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GETTING STARTED -->
+<section id="getting-started">
+  <div class="section-inner">
+    <p class="section-label reveal">// getting started</p>
+    <h2 class="section-title decode-text reveal" data-text="How to use HeadHunter.">How to use HeadHunter.</h2>
+    <p class="section-subtitle reveal">From install to income in five steps.</p>
+    <div class="guide-steps">
+      <div class="guide-step reveal-left" style="transition-delay:0.1s">
+        <div class="guide-step-num">01</div>
+        <div class="guide-step-content">
+          <h3>Install Claude Code</h3>
+          <p>HeadHunter runs as a skill inside Claude Code. Install it via npm if you haven't already.</p>
+          <code>npm install -g @anthropic-ai/claude-code</code>
+        </div>
+      </div>
+      <div class="guide-step reveal-left" style="transition-delay:0.2s">
+        <div class="guide-step-num">02</div>
+        <div class="guide-step-content">
+          <h3>Fund your wallet</h3>
+          <p>HeadHunter uses x402 micropayments on Base. Fund your AgentCash wallet with USDC to pay for API calls (scans start at $0.02).</p>
+          <code>Ask Claude: "show my agentcash balance"</code>
+        </div>
+      </div>
+      <div class="guide-step reveal-left" style="transition-delay:0.3s">
+        <div class="guide-step-num">03</div>
+        <div class="guide-step-content">
+          <h3>Hunt for bounties</h3>
+          <p>Tell HeadHunter what you're good at or give it your GitHub username. It crawls GitHub and Algora for open bounties that match your skills.</p>
+          <code>/headhunter find bounties in TypeScript and React</code>
+        </div>
+      </div>
+      <div class="guide-step reveal-left" style="transition-delay:0.4s">
+        <div class="guide-step-num">04</div>
+        <div class="guide-step-content">
+          <h3>Evaluate a bounty</h3>
+          <p>Found something interesting? HeadHunter analyzes the issue complexity, estimates effort, and scores how well it fits your profile.</p>
+          <code>/headhunter evaluate &lt;bounty-url&gt;</code>
+        </div>
+      </div>
+      <div class="guide-step reveal-left" style="transition-delay:0.5s">
+        <div class="guide-step-num">05</div>
+        <div class="guide-step-content">
+          <h3>Get your battle plan</h3>
+          <p>HeadHunter generates a full solution blueprint with approach, architecture notes, and estimated hours so you can claim the bounty with confidence.</p>
+          <code>/headhunter strategize &lt;bounty-url&gt;</code>
+        </div>
       </div>
     </div>
   </div>
@@ -1243,12 +1362,12 @@ footer {
 <!-- FOOTER -->
 <footer>
   <div class="footer-logo">HEAD<span>HUNTER</span></div>
-  <p class="footer-text">Built for the Purch Vault Hackathon by <a href="https://github.com/Bambam-02" style="color:var(--primary);text-decoration:none;">@Bambam-02</a></p>
+  <p class="footer-text">Built for the Purch Vault Hackathon by <a href="https://github.com/ajanaku1" style="color:var(--primary);text-decoration:none;">@ajanaku1</a></p>
   <p class="footer-text" style="margin-top:0.3rem;">Payments powered by <a href="https://x402.org" style="color:var(--accent);text-decoration:none;">x402</a> on Base</p>
   <div class="footer-links">
     <a href="#hero">Top</a>
     <a href="#pricing">Pricing</a>
-    <a href="https://github.com/Bambam-02/headhunter" target="_blank" rel="noopener">GitHub</a>
+    <a href="https://github.com/ajanaku1/headhunter" target="_blank" rel="noopener">GitHub</a>
   </div>
 </footer>
 
