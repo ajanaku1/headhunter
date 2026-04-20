@@ -11,7 +11,7 @@ Find, evaluate, and claim open-source bounties in seconds. HeadHunter scans boun
 
 ## Live Demo
 
-**[headhunter.vercel.app](https://headhunter.vercel.app)** (coming soon)
+**[headhunter-nine.vercel.app](https://headhunter-nine.vercel.app/)**
 
 Enter your GitHub username and see your skill profile matched against live bounties.
 
@@ -72,7 +72,7 @@ Developer                HeadHunter API              Bounty Platforms
 ### Example: Hunt for bounties
 
 ```bash
-curl -X POST https://headhunter.vercel.app/hunt \
+curl -X POST https://headhunter-nine.vercel.app/hunt \
   -H "Content-Type: application/json" \
   -d '{"skills":["typescript","react"],"min_reward":100,"limit":5}'
 ```
